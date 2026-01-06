@@ -15,6 +15,18 @@ do_compile () {
 	# is built with target tools and thus cannot be executed on host.
 	sed -i "s/CONFIG_CMD_LICENSE=.*/# CONFIG_CMD_LICENSE is not set/" .config
 
+	# Fix RSA config options for newer U-Boot versions
+	sed -i "s/CONFIG_RSA_N_SIZE=.*/CONFIG_RSA_N_SIZE=64/" .config
+	sed -i "s/CONFIG_RSA_E_SIZE=.*/CONFIG_RSA_E_SIZE=64/" .config
+	sed -i "s/CONFIG_RSA_C_SIZE=.*/CONFIG_RSA_C_SIZE=64/" .config
+	# Add RSA config if not present
+	grep -q "CONFIG_RSA_N_SIZE" .config || echo "CONFIG_RSA_N_SIZE=64" >> .config
+	grep -q "CONFIG_RSA_E_SIZE" .config || echo "CONFIG_RSA_E_SIZE=64" >> .config
+	grep -q "CONFIG_RSA_C_SIZE" .config || echo "CONFIG_RSA_C_SIZE=64" >> .config
+
+	# Run olddefconfig to handle any new config options non-interactively
+	oe_runmake olddefconfig
+
 	# Fix build error when gcc >= 10
 	# Ref: https://lkml.org/lkml/2020/4/1/1206
 	sed -i "s/^YYLTYPE yylloc;$/extern YYLTYPE yylloc;/" scripts/dtc/dtc-lexer.l 

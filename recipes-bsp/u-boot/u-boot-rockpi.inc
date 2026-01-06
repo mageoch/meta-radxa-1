@@ -2,7 +2,7 @@ require u-boot.inc
 
 HOMEPAGE = "https://github.com/radxa/u-boot"
 LICENSE = "GPLv2+"
-COMPATIBLE_MACHINE = "(px30|rk3036|rk3066|rk3188|rk3288|rk3328|rk3399|rk3308|rk3399pro|rk3566|s905y2)"
+COMPATIBLE_MACHINE = "(px30|rk3036|rk3066|rk3188|rk3288|rk3328|rk3399|rk3308|rk3399pro|rk3566|rk3528|s905y2)"
 SECTION = "bootloaders"
 DEPENDS = "dtc-native bc-native swig-native bison-native coreutils-native"
 

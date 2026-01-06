@@ -3,13 +3,13 @@ SECTION = "bootloaders"
 DEPENDS += "flex-native bison-native"
 
 LICENSE = "GPLv2+"
-LIC_FILES_CHKSUM = "file://Licenses/README;md5=30503fd321432fc713238f582193b78e"
+LIC_FILES_CHKSUM = "file://Licenses/README;md5=a2c678cfd4a4d97135585cad908541c6"
 PE = "1"
 
 SRC_URI = " \
-	git://github.com/radxa/u-boot.git;branch=stable-4.4-rockpie; \
+	git://github.com/radxa/u-boot.git;branch=stable-5.10-rock5; \
 	file://0001-Use-local-command.h-file-instead-of-system-file.patch \
 "
-SRCREV = "7b93f1b8bce4106266d4a38dde96fd8080faccea"
+SRCREV = "8b4ecf0859a188a9de2017db7d5fccc90928318e"
 
 S = "${WORKDIR}/git"

@@ -70,6 +70,7 @@ PER_CHIP_IMG_GENERATION_COMMAND_rk3399 = "generate_rk3399_loader_image"
 PER_CHIP_IMG_GENERATION_COMMAND_rk3399pro = "generate_rk3399pro_loader_image"
 PER_CHIP_IMG_GENERATION_COMMAND_rk3566 = "generate_rk3566_loader_image"
 PER_CHIP_IMG_GENERATION_COMMAND_rk3568 = "generate_rk3568_loader_image"
+PER_CHIP_IMG_GENERATION_COMMAND_rk3528 = "generate_rk3528_loader_image"
 
 IMAGE_CMD_rockchip-radxa-gpt-img () {
 	# Change to image directory
@@ -419,6 +420,19 @@ generate_rk3566_loader_image () {
 }
 
 generate_rk3568_loader_image () {
+	LOADER1_START=64
+	RESERVED1_START=$(expr ${LOADER1_START} + ${LOADER1_SIZE})
+	RESERVED2_START=$(expr ${RESERVED1_START} + ${RESERVED1_SIZE})
+	LOADER2_START=$(expr ${RESERVED2_START} + ${RESERVED2_SIZE})
+	ATF_START=$(expr ${LOADER2_START} + ${LOADER2_SIZE})
+	BOOT_START=$(expr ${ATF_START} + ${ATF_SIZE})
+	ROOTFS_START=$(expr ${BOOT_START} + ${BOOT_SIZE})
+
+	dd if=${DEPLOY_DIR_IMAGE}/${IDBLOADER} of=${GPTIMG} conv=notrunc,fsync seek=${LOADER1_START}
+	dd if=${DEPLOY_DIR_IMAGE}/${UBOOT_ITB} of=${GPTIMG} conv=notrunc,fsync seek=${LOADER2_START}
+}
+
+generate_rk3528_loader_image () {
 	LOADER1_START=64
 	RESERVED1_START=$(expr ${LOADER1_START} + ${LOADER1_SIZE})
 	RESERVED2_START=$(expr ${RESERVED1_START} + ${RESERVED1_SIZE})
